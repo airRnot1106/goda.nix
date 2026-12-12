@@ -34,7 +34,10 @@ jobs:
           save: false
       - id: hash
         shell: bash
+        # nix-update before 1.17.0 reads the store path of this flake from `nix flake metadata`,
+        # which does not copy the flake into the store since Nix 2.35.
         run: |
+          nix flake prefetch .
           nix run --inputs-from . nixpkgs#nix-update -- --flake fixture --version=skip
           git diff --quiet -- "$HASH_FILE" || echo 'stale=true' >>"$GITHUB_OUTPUT"
       # A push with GITHUB_TOKEN starts no workflow run, so CI would not see the new commit.
