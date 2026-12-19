@@ -2,4 +2,4 @@ module github.com/airRnot1106/goda-fixture.vim
 
 go 1.26
 
-require github.com/Shougo/goda.vim v0.17.0
+require github.com/Shougo/goda.vim v0.18.1
